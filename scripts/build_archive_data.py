@@ -76,15 +76,37 @@ VIDEO_DOMAINS = (
 )
 
 
-def clean_display_name(raw_name: str, sender_id: str, member_map: dict) -> str:
+HISTORICAL_REMARK_ALIASES = {
+    "静掌柜7.31 4.3季度clash": "Carrie Zhang",
+    "蓝哥星球来的": "B.Cloud",
+    "胡小胡 付费学员": "胡小胡",
+    "郝晔 掌柜朋友": "郝晔",
+    "改过自新卓伟东 100": "Emil",
+    "卓伟东": "Emil",
+}
+
+
+def replace_remarks(text: str, remark_replacements: list) -> str:
+    if not text or not remark_replacements:
+        return text
+    s = text
+    for rem, nick in remark_replacements:
+        if rem in s:
+            s = s.replace(rem, nick)
+    return s
+
+
+def clean_display_name(raw_name: str, sender_id: str, member_map: dict, remark_replacements: list = None) -> str:
     if sender_id and sender_id in member_map:
         return member_map[sender_id]
     if not raw_name:
         return "群友"
+    if "<msg" in raw_name or "\n" in raw_name:
+        return "群友"
     # Strip trailing （wxid_xxx） or （username）
     cleaned = re.sub(r'（[^）]+）$', '', raw_name).strip()
     if cleaned and not cleaned.startswith("wxid_"):
-        return cleaned
+        return replace_remarks(cleaned, remark_replacements or [])
     if sender_id and sender_id in member_map:
         return member_map[sender_id]
     return "群友"
@@ -207,16 +229,49 @@ def parse_channel_video(raw_xml: str, sub_type: int) -> dict:
     return info
 
 
-def parse_pat(raw_xml: str, member_map: dict) -> str:
+def parse_pat(raw_xml: str, member_map: dict, remark_replacements: list = None) -> str:
     root = safe_xml_root(raw_xml)
     if root is None:
         return "拍了拍"
-    tpl = root.findtext(".//patinfo/template") or root.findtext(".//appmsg/title") or "拍了拍"
-    def repl(m):
-        uid = m.group(1)
-        return member_map.get(uid, "群友")
-    s = re.sub(r'\$\{([^}]+)\}', repl, tpl)
-    return redact_text(s.strip(), member_map)
+    tpl = root.findtext(".//patinfo/template")
+    if tpl:
+        def repl(m):
+            uid = m.group(1)
+            return member_map.get(uid, "群友")
+        s = re.sub(r'\$\{([^}]+)\}', repl, tpl)
+        return redact_text(replace_remarks(s.strip(), remark_replacements or []), member_map)
+    fallback = root.findtext(".//appmsg/title") or "拍了拍"
+    return redact_text(replace_remarks(fallback.strip(), remark_replacements or []), member_map)
+
+
+def parse_system_message(raw_sys: str, member_map: dict, remark_replacements: list) -> str:
+    if not raw_sys:
+        return "系统消息"
+    if "sysmsgtemplate" in raw_sys:
+        tpl_m = re.search(r'<template><!\[CDATA\[(.*?)\]\]></template>', raw_sys, re.S)
+        unames = re.findall(r'<username><!\[CDATA\[(.*?)\]\]></username>', raw_sys, re.S)
+        unique_names = []
+        for u in unames:
+            u = u.strip()
+            if not u:
+                continue
+            nick = member_map.get(u, "群友")
+            if nick not in unique_names:
+                unique_names.append(nick)
+        tpl = tpl_m.group(1) if tpl_m else ""
+        if tpl and unique_names:
+            names_str = "、".join(unique_names)
+            s = tpl.replace("$names$", names_str)
+            s = re.sub(r'，并分享了\$history\$\s*\$revoke\$', '', s)
+            s = s.replace("$history$", "聊天记录").replace("$revoke$", "").strip()
+            return redact_text(replace_remarks(s, remark_replacements), member_map)
+        if unique_names:
+            return f'邀请"{"、".join(unique_names)}"加入了群聊'
+        return "群聊系统消息"
+    cleaned = re.sub(r'<[^>]+>', '', raw_sys).strip()
+    cleaned = re.sub(r'\s+', ' ', cleaned)
+    cleaned = replace_remarks(cleaned, remark_replacements)
+    return redact_text(cleaned, member_map)
 
 
 def parse_link_xml(raw_xml: str) -> dict:
@@ -242,6 +297,15 @@ def parse_miniprogram_xml(raw_xml: str) -> dict:
 def optimize_one_image(task):
     src_path, full_dst, thumb_dst, is_gif = task
     src = Path(src_path)
+    full_p = Path(full_dst)
+    thumb_p = Path(thumb_dst)
+    if full_p.exists() and thumb_p.exists() and full_p.stat().st_size > 0 and thumb_p.stat().st_size > 0:
+        try:
+            with Image.open(full_p) as im:
+                w, h = im.size
+            return (src.name, w, h, full_p.stat().st_size, is_gif)
+        except Exception:
+            pass
     if not src.exists():
         return None
     try:
@@ -276,6 +340,9 @@ def optimize_one_image(task):
 
 def download_video_cover(task):
     vid_key, url, dst_path = task
+    dst = Path(dst_path)
+    if dst.exists() and dst.stat().st_size > 500:
+        return (vid_key, f"assets/video-covers/{dst.name}")
     if not url or not url.startswith("http"):
         return (vid_key, None)
     try:
@@ -299,20 +366,26 @@ def main():
     for d in (IMG_FULL_DIR, IMG_THUMB_DIR, VIDEO_COVER_DIR, FILES_DIR, MONTHS_DIR, WORK_DIR):
         d.mkdir(parents=True, exist_ok=True)
 
-    # Load members
+    # Load members — ALWAYS use public WeChat nick_name, NEVER private remark/display_name
     member_map = {}
     members_clean = []
+    remark_pairs = dict(HISTORICAL_REMARK_ALIASES)
     if MEMBERS_JSON.exists():
         mdata = json.loads(MEMBERS_JSON.read_text(encoding="utf-8"))
         for mem in mdata.get("members", []):
             uname = mem.get("username", "")
-            dname = (mem.get("display_name") or mem.get("nick_name") or "群友").strip()
+            nick = (mem.get("nick_name") or "群友").strip()
+            rem = (mem.get("remark") or "").strip()
             if uname:
-                member_map[uname] = dname
+                member_map[uname] = nick
+            if rem and rem != nick:
+                remark_pairs[rem] = nick
             members_clean.append({
-                "name": dname,
+                "name": nick,
                 "is_owner": bool(mem.get("is_owner")),
             })
+    # Longest remark first so prefix remarks never shadow longer historical remarks
+    remark_replacements = sorted(remark_pairs.items(), key=lambda kv: -len(kv[0]))
 
     raw_data = json.loads(RAW_JSON.read_text(encoding="utf-8"))
     raw_msgs = raw_data["items"]
@@ -391,7 +464,7 @@ def main():
         mt = m.get("msg_type")
         st = m.get("sub_type")
         sender_id = m.get("sender") or ""
-        sender_name = clean_display_name(m.get("sender_display_name") or "", sender_id, member_map)
+        sender_name = clean_display_name(m.get("sender_display_name") or "", sender_id, member_map, remark_replacements)
         is_owner = sender_id == "wxid_276exkqyuyd422"
         content = m.get("content") or {}
 
@@ -524,7 +597,7 @@ def main():
             qt = content["Quote"]
             reply_text = redact_text(str(qt.get("reply_text") or "").strip(), member_map)
             ref_sender_raw = str(qt.get("refer_sender") or "")
-            ref_sender = member_map.get(ref_sender_raw, "" if "@chatroom" in ref_sender_raw else clean_display_name(ref_sender_raw, ref_sender_raw, member_map))
+            ref_sender = member_map.get(ref_sender_raw, "" if "@chatroom" in ref_sender_raw else clean_display_name(ref_sender_raw, ref_sender_raw, member_map, remark_replacements))
             ref_content = redact_text(str(qt.get("refer_content") or "").strip(), member_map)
             rec["quote"] = {
                 "reply": reply_text,
@@ -550,14 +623,13 @@ def main():
 
         elif mt == 49 and st == 62 and "Pat" in content:
             rec["kind"] = "pat"
-            rec["text"] = parse_pat(content["Pat"].get("raw_xml") or "", member_map)
+            rec["text"] = parse_pat(content["Pat"].get("raw_xml") or "", member_map, remark_replacements)
             rec["sender"] = "系统互动"
 
         elif mt == 10000:
             rec["kind"] = "system"
             raw_sys = str(content.get("System") or m.get("snippet") or "系统消息")
-            raw_sys = re.sub(r'<[^>]+>', '', raw_sys)
-            rec["text"] = redact_text(raw_sys.strip(), member_map)
+            rec["text"] = parse_system_message(raw_sys, member_map, remark_replacements)
             rec["sender"] = "系统消息"
 
         elif mt == 47:
@@ -581,7 +653,7 @@ def main():
             topic_counts[t] += 1
 
         type_counts[rec["kind"]] += 1
-        if rec["kind"] not in ("pat", "system"):
+        if rec["kind"] not in ("pat", "system") and rec["sender"] != "群友":
             sender_counts[rec["sender"]] += 1
 
         # Deduplicate & collect external URLs
