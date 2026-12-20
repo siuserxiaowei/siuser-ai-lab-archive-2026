@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>siuser小伟的 AI 实验室 · 2026 全景聊天档案馆</title>
+  <meta name="description" content="siuser小伟的 AI 实验室微信群 2026 年度完整聊天记录档案馆：4,345 条全量消息、1,234 条链接、1,055 张图片、138 条视频与直播、56 份文档、207 组转发精华。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="#overview" class="brand" data-nav="overview">
+        <span class="brand-mark">AI·26</span>
+        <span class="brand-text">
+          <strong>siuser小伟的 AI 实验室</strong>
+          <small>2026 全景聊天档案馆 · ARCHIVE</small>
+        </span>
+      </a>
+
+      <div class="global-search-wrap">
+        <button id="openSearchBtn" class="global-search-trigger" type="button" aria-label="全局检索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>全文检索 4,345 条聊天、链接、视频与文档…</span>
+          <kbd>⌘K</kbd>
+        </button>
+      </div>
+
+      <div class="masthead-actions">
+        <span class="archive-span" id="headerDateSpan">2026.02 — 2026.12</span>
+        <button id="themeToggle" class="icon-btn" type="button" title="切换浅色纸质/暗黑实验室主题" aria-label="切换主题">
+          <svg class="sun-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="moon-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="primary-nav" aria-label="主导航">
+      <div class="primary-nav-inner">
+        <button class="nav-tab active" data-tab="overview">
+          <span>年度总览</span>
+          <em class="tab-pill">2026</em>
+        </button>
+        <button class="nav-tab" data-tab="timeline">
+          <span>全量聊天记录</span>
+          <em class="tab-pill" id="navCountMessages">4,345</em>
+        </button>
+        <button class="nav-tab" data-tab="links">
+          <span>链接宝库</span>
+          <em class="tab-pill" id="navCountLinks">1,234</em>
+        </button>
+        <button class="nav-tab" data-tab="gallery">
+          <span>图片画廊</span>
+          <em class="tab-pill" id="navCountImages">1,055</em>
+        </button>
+        <button class="nav-tab" data-tab="videos">
+          <span>视频与直播</span>
+          <em class="tab-pill" id="navCountVideos">138</em>
+        </button>
+        <button class="nav-tab" data-tab="files">
+          <span>文档资料库</span>
+          <em class="tab-pill" id="navCountFiles">56</em>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="appRoot" class="app-main">
+    <div class="loading-shell">
+      <div class="spinner"></div>
+      <p>正在展开 2026 年度档案馆卷宗…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>siuser小伟的 AI 实验室 · 2026 全景聊天档案馆</strong>
+        <p>完整收录 2026-02-14 至 2026-12-20 全部 4,345 条记录、1,234 条去重链接、1,055 张优化图片、138 条视频与直播及 56 份文档索引。已自动脱敏微信号标识与私密访问密码。</p>
+      </div>
+      <div class="footer-colophon">
+        <span class="mono-chip">wx-cli 本地直读导出</span>
+        <span class="mono-chip">Gemini Neon 架构与设计</span>
+        <span class="mono-chip">Codex 多模型深度编撰</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Search Command Modal -->
+  <div id="searchModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="全文搜索">
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="globalSearchInput" type="search" placeholder="输入关键词，例如：OpenClaw、Seedance、GEO、Claude、出海、Codex…" autocomplete="off" />
+        <button id="closeSearchBtn" class="close-pill" type="button">ESC</button>
+      </div>
+      <div class="search-filter-bar" id="searchKindBar">
+        <button class="chip active" data-skind="all">全部</button>
+        <button class="chip" data-skind="text">文本讨论</button>
+        <button class="chip" data-skind="link">分享链接</button>
+        <button class="chip" data-skind="merged">转发精华</button>
+        <button class="chip" data-skind="video_channel">视频号/直播</button>
+        <button class="chip" data-skind="file">文档文件</button>
+      </div>
+      <div class="search-meta" id="searchMeta">输入任意关键词即可实时检索全年 4,345 条档案</div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightboxModal" class="lightbox-backdrop hidden" role="dialog" aria-modal="true" aria-label="图片大图浏览">
+    <button class="lb-close" id="lbClose" type="button" aria-label="关闭">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一张">‹</button>
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一张">›</button>
+    <div class="lb-stage">
+      <img id="lbImg" src="" alt="" />
+    </div>
+    <div class="lb-bar">
+      <div class="lb-info">
+        <strong id="lbSender"></strong>
+        <span id="lbDate" class="mono"></span>
+        <p id="lbCaption"></p>
+      </div>
+      <div class="lb-actions">
+        <span id="lbCounter" class="mono"></span>
+        <button id="lbJumpBtn" class="btn-outline" type="button">定位原对话</button>
+        <a id="lbDownload" class="btn-solid" href="#" download>保存原图</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Markdown Document Reader Modal -->
+  <div id="docModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="文档预览">
+    <div class="doc-dialog">
+      <div class="doc-dialog-head">
+        <div>
+          <strong id="docModalTitle"></strong>
+          <small id="docModalMeta" class="mono"></small>
+        </div>
+        <div class="doc-dialog-actions">
+          <a id="docModalDownload" class="btn-solid" href="#" download>下载原文件</a>
+          <button id="closeDocModal" class="close-pill" type="button">关闭</button>
+        </div>
+      </div>
+      <pre id="docModalBody" class="doc-reader-body"></pre>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

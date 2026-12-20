@@ -1,0 +1,335 @@
+{
+  "annual_tagline": "从把「龙虾」接进飞书，到追问谁会用、谁付钱、做一单花多少",
+  "annual_summary": "2026 年 2 月 14 日至 12 月 20 日，61 人的「siuser小伟的 AI 实验室」留下了 4345 条消息。开春最热的是 OpenClaw，群里从安装、配置权限，聊到自动选题和发布。5 月，微信群聊本身也成了自动化项目，每天生成笔记、日报和网页归档。下半年，讨论逐渐深入到工程维护、模型选用和产品增长。到了年末，一份首单复盘记下了用户注册后几秒点了结账，一场办公 Agent 测评则要求用同一任务逐项核算费用。这一年，群里判断 AI 是否好用的标准越来越具体。",
+  "evolution_phases": [
+    {
+      "period": "2026年2—3月",
+      "title": "养好第一只「龙虾」，给它找份具体工作",
+      "summary": "从服务器部署、Telegram 接入到飞书一键配置，OpenClaw 的使用门槛逐步降低。群里的教程很快分出几条实用路线，包括管理日历、整理收藏、生成带货视频和自动发布图文。个人开发者如何找到需求、获得首批付费用户，也开始有了详细案例。",
+      "keywords": ["OpenClaw", "飞书", "Skills", "内容自动化", "产品冷启动"]
+    },
+    {
+      "period": "2026年4—6月",
+      "title": "把重复工作写成工具，把验收标准写清楚",
+      "summary": "飞书 CLI、知识星球和微信支付的技能相继进入群聊。小伟分享了微信群聊归档项目和 Codex 技能库，讨论随之深入到需求拆解、测试、接口契约和代码审查。多款编程助手同时使用之后，Token 消耗也值得单独统计了。",
+      "keywords": ["CLI", "Codex", "Obsidian", "工程纪律", "Token 统计"]
+    },
+    {
+      "period": "2026年7—9月",
+      "title": "从做出样品，到判断哪套工具适合这份工作",
+      "summary": "网页设计、公众号排版和学术演示都有了专用 Skill。与此同时，开发者访谈、行业专家招募和前线部署经验把注意力引向实际使用者。到了 9 月，群里开始细看上下文压缩、子 Agent 和模型路由，讨论哪些任务值得用前沿模型，哪些更依赖行业数据。",
+      "keywords": ["Vibe Coding", "设计 Skill", "FDE", "Agent Harness", "模型路由"]
+    },
+    {
+      "period": "2026年10—12月",
+      "title": "追踪需求、复盘首单、核算交付成本",
+      "summary": "新词监控和产品榜单提供选题线索，长尾页面的首单复盘把搜索需求追到了结账环节。个人助理、多 Agent 协作和 GEO 仍是热点，评测方法则更讲究可复现。产品该怎么打分、同一任务花多少钱、赚到的营收能否覆盖成本，成了年末几组值得对照的问题。",
+      "keywords": ["新词监控", "SEO 与 GEO", "付费转化", "个人 Agent", "成本评测"]
+    }
+  ],
+  "monthly_digests": [
+    {
+      "month": "2026-02",
+      "headline": "春节养虾，也看一个人能做什么生意",
+      "theme_tag": "个人开发与初次部署",
+      "summary": "春节前后，群里一边传 OpenClaw 的部署教程，一边看个人开发者靠什么产品收费。PhotoAI 把自拍做成职业头像，一款开源 Skill 把知识点做成学习网站。到了月底，OpenClaw 飞书插件开始招募内测用户。",
+      "highlights": [
+        "傅盛的《我的 AI龙虾三万养成日记》和 OpenClaw 社区洞察资料先后出现在群里。",
+        "2 月 15 日分享 Seedance 官方手册，随后又有 AI 视频模型选型指南。",
+        "小伟用 YouMind 把《大事件正在发生》做成网页，附上了原文和成品。",
+        "knowledge-site-creator 公布安装命令，并用英语词根拆解网站演示效果。"
+      ],
+      "notable_tools": ["OpenClaw", "Seedance", "Gemini", "ClawHub", "knowledge-site-creator"]
+    },
+    {
+      "month": "2026-03",
+      "headline": "603 条消息，龙虾开始接手选题和发布",
+      "theme_tag": "Agent 工作流",
+      "summary": "3 月是全年消息最多的月份。月初还在排查 OpenClaw 升级后关闭的工具权限，月中已有飞书一键配置方案。围绕内容创作，群里把订阅信源、筛选热点、生成图文和发布拆成了四道可以分别操作的工序。",
+      "highlights": [
+        "3 月 11 日分享的工具支持 RSS 订阅、关键词筛选、写入飞书知识库和发布小红书。",
+        "飞书日历接入指南、企业微信智能机器人文档和 QClaw 的微信对话方案集中出现。",
+        "3 月 25 日分享 Seedance 2.0 营销视频技能，输入抖店商品链接即可生成带货视频。",
+        "郭东超的分享笔记记录了从小红书冷启动到抖音口播、直播，走到两万付费用户的经历。"
+      ],
+      "notable_tools": ["OpenClaw", "飞书", "Claude Code", "Xiaomi MiMo", "Seedance 2.0", "QClaw"]
+    },
+    {
+      "month": "2026-04",
+      "headline": "飞书、知识星球、微信支付都有了操作入口",
+      "theme_tag": "业务工具接入",
+      "summary": "4 月的工具分享开始深入日常业务。搜索历史主题、给帖子打标签、整理社区精华，都有了可以交给 Agent 的操作入口。与此同时，《ShowMeCode》和驾驭工程相关讨论把注意力放回了开发前的需求拆解与任务设计。",
+      "highlights": [
+        "微信支付 Skills 仓库和商户基础支付文档在群内分享。",
+        "知识星球推出 zsxq-skill，分别列出了星主和普通成员可用的功能。",
+        "飞书 CLI 专场直播安排了终端实操和闯关任务，覆盖全国 20 个城市。",
+        "GBrain 和 Agora 同时进入推荐清单，分别探索 Agent 的记忆管理与多方审议。"
+      ],
+      "notable_tools": ["Claude Code", "OpenClaw", "飞书 CLI", "zsxq-skill", "微信支付 Skills", "Gemma 4"]
+    },
+    {
+      "month": "2026-05",
+      "headline": "群聊每天自动归档，AI 写完的代码谁来维护",
+      "theme_tag": "个人工作流与工程纪律",
+      "summary": "5 月，微信群聊本身成了一个自动化项目。小伟分享了每天拉取消息、整理笔记、生成日报并归档到网页的做法。群里也在追问，AI 交出的幻灯片能否继续编辑，写出的代码几个月后还能否放心修改。",
+      "highlights": [
+        "wechat-to-obsidian 串起 wx-cli、Obsidian、日报生成、GitHub Pages 同步和消息提醒。",
+        "小伟分享 awesome-codex-skills，覆盖 PR 修复、CI 排查、会议总结和客服工单分类。",
+        "《AI 时代的工程纪律》把复杂度、测试、API 契约、Schema 演进等整理为九个方向。",
+        "PPT Master 的介绍把可编辑性列为重点，文字、形状和布局都能在 PowerPoint 里继续调整。"
+      ],
+      "notable_tools": ["Codex", "Obsidian", "wechat-to-obsidian", "Code Wiki", "PPT Master", "Gemini 3.5"]
+    },
+    {
+      "month": "2026-06",
+      "headline": "几款编程助手一起用，Token 到底花在哪儿",
+      "theme_tag": "用量统计与质量控制",
+      "summary": "阴明的直播预告讲跨工具统计 Token，一段关于自动代码审查的讨论则追问漏检风险。小伟还分享了一个网页动效案例，把不同模型写得好的部分拆出来再拼。工具用得越多，越需要知道各自贡献了什么。",
+      "highlights": [
+        "Vibe Usage 专场演示如何汇总多款 AI 编程工具的 Token 消耗明细。",
+        "网页特效案例保留 GPT 的文字样式和 Gemini 的动画，再交给 GLM5.2 等代码模型整合。",
+        "Agent Reach 的分享列出了可供 Agent 搜索和读取的国内外社交、资讯平台。",
+        "Marketing-for-Engineers 把社区互动、免费小工具、博客和意见领袖合作列为出海获客选项。",
+        "群里出现了猫语翻译器 App 的 MVP 交付清单，以及向阳乔木的 X 运营增长经验文档。"
+      ],
+      "notable_tools": ["Vibe Usage", "Codex", "Claude Code", "Agent Reach", "Gemini", "飞书录音豆"]
+    },
+    {
+      "month": "2026-07",
+      "headline": "网页先出四版，中文排版也有了专用 Skill",
+      "theme_tag": "设计与创作工具",
+      "summary": "做网页先看四版设计，做公众号可以沿用作者公开的排版，做学术报告则有复旦大学演示文稿模板。7 月的几份 Skill 把中文排版、视觉风格和文件格式都写进了要求，使用者可以先挑选方向，再开始制作。",
+      "highlights": [
+        "qiaomu-design 结合八款设计 Skill 的测试经验，加入中文排版规范和四版预览。",
+        "「甲木未来派」与「摸鱼小李」把各自的公众号排版封装成 Skill 并开源。",
+        "乔木 RSS 阅读器收录 35 个以上海外 Newsletter，支持全文翻译、划线点评和侧边栏对话。",
+        "DevSpace 通过本地自托管 MCP 服务，让 ChatGPT 网页端可以操作本机代码。",
+        "WAIC 2026 的参展商信息、演讲视频整理和会后汇报陆续汇入群聊。"
+      ],
+      "notable_tools": ["Codex", "ChatGPT", "qiaomu-design", "DevSpace", "乔木 RSS 阅读器", "Fudan-University-PPT-skill"]
+    },
+    {
+      "month": "2026-08",
+      "headline": "做完一个 Skill，谁会在工作里反复用它",
+      "theme_tag": "真实需求与行业评测",
+      "summary": "群里既有 Product Hunt 新品、Kimi 3D 演示和 Codex 长上下文配置，也有行业专家招募和开发者访谈。字节 Seed 团队征集专业题目与执行标准，方舟团队则把访谈范围放在云上开发、部署和持续运维。",
+      "highlights": [
+        "8 月 16 日的 Product Hunt 榜单收录 HarnessRouter Community Edition、Blume 和 Expeditione。",
+        "Kimi K3 的演示包括 3D 太阳系、桌球和国风象棋。",
+        "samu 在合并转发中分享了对 DeepSeek Harness 内测帖评论区 250 多个开源项目的分析。",
+        "哥飞分享把 X 主页绑定 GSC 后的数据，7 月 28 日至 30 日共获 1246 次曝光、32 次点击。",
+        "《FDE翻车实录：没有人想用你的破Skill》和《前线部署工程师》同时进入阅读清单。"
+      ],
+      "notable_tools": ["Codex", "Kimi K3", "DeepSeek Harness", "remio", "Product Hunt", "GSC"]
+    },
+    {
+      "month": "2026-09",
+      "headline": "哪类任务值得用最前沿的模型",
+      "theme_tag": "模型选择与 Agent 机制",
+      "summary": "群里同时出现了 Astra 的复现提示词、DeepSeek Harness 桌面端和 Jev Router。9 月 11 日的一段讨论区分了两类需求，编程可能依赖前沿模型，一般行业应用则更看重专业数据、业务能力和调用价格。",
+      "highlights": [
+        "GPT-6 Astra 测试资料整理了 30 个案例线索与复现提示词。",
+        "两篇技术文章分别讨论 Claude Code 与 Codex 的压缩机制，以及 Codex 子 Agent 的工作方式。",
+        "9 月 25 日分享 DeepSeek Harness GUI 的 Windows 和 Mac 客户端下载入口。",
+        "Jev Router 的介绍提出按任务难度选择模型和推理力度，同时考虑缓存、质量、速度与成本。"
+      ],
+      "notable_tools": ["Codex", "Claude Code", "DeepSeek Harness", "GPT-6 Astra", "Jev Router", "Grok Bot"]
+    },
+    {
+      "month": "2026-10",
+      "headline": "一张表追新词，一张榜看同行在做什么",
+      "theme_tag": "需求发现与产品研究",
+      "summary": "10 月的新词监控把游戏词首次出现、开始起量和继续上涨的时间列在一起。AI Product Radar 每天追踪开发者发布的项目。两份清单可以对着看，一份反映用户最近在搜什么，一份反映同行最近在做什么。",
+      "highlights": [
+        "NewTrend 的 10 月 11 日记录显示，inxanity 和 fortnite og browser 都在 10 月 6 日出现、9 日起量。",
+        "AI Product Radar 每日追踪 GitHub Trending 和 Product Hunt，重点关注华人创作者项目。",
+        "设计参考清单按用途区分 Mobbin、Recent、Minimal Gallery 和 Refero 等网站。",
+        "一份汇总 62 篇帖子的综述把 Grok Bot、Muse、dots 与 Claude Code、Codex 放在一起比较。",
+        "拾象的 Personal Agent 讨论纪要和哥飞 10 月 25 日分享课件进入群文件。"
+      ],
+      "notable_tools": ["NewTrend", "AI Product Radar", "WorkBuddy", "Muse", "Claude Code", "MediaCrawler"]
+    },
+    {
+      "month": "2026-11",
+      "headline": "首单来自只有 54 次展示的冷门页面",
+      "theme_tag": "付费转化与 Agent 评测",
+      "summary": "一份工具站复盘把首单追到只有 54 次展示、排名约第七的冷门页面，用户注册 11 秒后就点了结账。同月，凯一的 Agent 评测文章也给出一个明确顺序，先确定产品评分指标，再围绕指标设计题目。",
+      "highlights": [
+        "首单复盘建议按具体用途和问题建落地页，并提前写清价格，减少结账时临时加价造成的犹豫。",
+        "第二届 GEO 大会的完整记录、嘉宾课件和参会者提出的 103 个公开问题陆续汇总。",
+        "Kimi 的「构建应用」接入小红书小工具，群里同时分享活动规则和功能清单。",
+        "小游戏直播预告列出 Kraken 用 3100 轮对话打磨的互动地图，以及俊喆的无限画布作品。",
+        "亦仁的个人 AI 助理资料与两份 Manus 产品创新相关文档进入群文件。"
+      ],
+      "notable_tools": ["Kimi", "小红书小工具", "Codex", "Manus", "元宝搜索", "Google Cloud"]
+    },
+    {
+      "month": "2026-12",
+      "headline": "同一道题花多少钱，光伏板的直线能否画直",
+      "theme_tag": "成本实测与交付质量",
+      "summary": "截至 12 月 20 日，群里既有办公 Agent 同题比价的招募，也有用 C++ 渲染光伏板宣传镜头的案例。前者要求逐项记录实际花费，后者要解决直线扭曲、板缝变形和反光闪烁。验收标准都落在了具体任务上。",
+      "highlights": [
+        "豆包工作测评招募 60 位开发者，计划用相同任务比较国内主流办公 Agent 的实际费用。",
+        "群内转述的 Andon Labs 实验中，三个模型各经营五门生意，15 门全部亏损，成交最多的模型也未能盈利。",
+        "WaytoBot 分享预告涉及多 Agent 过载、跨平台业务看板、团队协作和云端运行。",
+        "第七届哥飞出海大会会后手记把双轨实录、群内实拍和官方相册整理成 15 篇长文。",
+        "StepCanvas 面向网页、3D、游戏和代码生成视频的创作者征集作品。"
+      ],
+      "notable_tools": ["GPT-6.3 Astra", "豆包工作", "Orca", "StepCanvas", "PixVerse V7", "WorkBuddy"]
+    }
+  ],
+  "golden_quotes": [
+    {
+      "quote": "形式是一方面，最终还是选题和内容的胜利",
+      "sender": "siuser小伟",
+      "date": "2026-02-15",
+      "note": "点评把微博截图发到小红书的起号案例。"
+    },
+    {
+      "quote": "学会像产品经理一样拆解需求，写出 AI 能听懂的指令，拒绝盲目动手。",
+      "sender": "siuser小伟",
+      "date": "2026-04-03",
+      "note": "群内分享的《ShowMeCode》实战手册介绍原文。"
+    },
+    {
+      "quote": "当 AI 开始参与写代码之后，工程师到底应该用什么纪律来保证系统长期可维护？",
+      "sender": "siuser小伟",
+      "date": "2026-05-21",
+      "note": "《AI 时代的工程纪律》知识框架提出的核心问题。"
+    },
+    {
+      "quote": "很多 AI PPT 工具看起来很强，生成完才发现，只是把 PPT 做成了一张张图片",
+      "sender": "siuser小伟",
+      "date": "2026-05-24",
+      "note": "分享 PPT Master 时提到的交付问题，拿到文件后还要能改。"
+    },
+    {
+      "quote": "全自动化的review到底能推到多远，在「够快了」和「我们漏掉了什么重要的东西」之间那条线在哪里？",
+      "sender": "siuser小伟",
+      "date": "2026-06-03",
+      "note": "群内转述的工程团队讨论，原提问者姓名未在节选中出现。"
+    },
+    {
+      "quote": "用AI写动态网页特效时，假如两套效果A、B各有喜欢的部分，靠调整提示词没法融合，就不用硬改提示词，直接拆分代码拼接",
+      "sender": "siuser小伟",
+      "date": "2026-06-18",
+      "note": "针对不同模型各自做对一部分的情况，给出了一种具体的合并办法。"
+    },
+    {
+      "quote": "一句话需求生成四个设计Demo，预览确认后开发。",
+      "sender": "siuser小伟",
+      "date": "2026-07-06",
+      "note": "出自群内分享的 qiaomu-design 功能介绍，先让使用者选择设计方向。"
+    },
+    {
+      "quote": "对特定的，类似coding这些，可能需要一些比较前沿的模型，但是普通的行业场景，需要的是专业数据+行业能力",
+      "sender": "siuser小伟",
+      "date": "2026-09-11",
+      "note": "讨论模型 API 的可替换性，以及行业应用的价值从哪里来。"
+    },
+    {
+      "quote": "就是你做的这件事到底值不值钱",
+      "sender": "低调哥",
+      "date": "2026-10-02",
+      "note": "合并转发《第一性创业思考》中的原句，日期取自发言人标注的“10/2”。"
+    },
+    {
+      "quote": "付费入口要放在用户产生需求的那一刻",
+      "sender": "siuser小伟",
+      "date": "2026-11-09",
+      "note": "群内首单复盘摘录。案例中的用户注册 11 秒后就点击了结账。"
+    },
+    {
+      "quote": "同一任务，豆包工作vs国内主流办公Agent产品，金额消耗不靠吹，得有人一条条跑出来。",
+      "sender": "siuser小伟",
+      "date": "2026-12-09",
+      "note": "出自办公 Agent 测评招募文案，提出了同题比较实际费用的办法。"
+    }
+  ],
+  "editors_picks": [
+    {
+      "title": "joeseesun/knowledge-site-creator",
+      "category": "开源项目",
+      "month": "2026-02",
+      "reason": "附有安装命令和英语词根拆解网站示例，适合拿一个熟悉的知识点，试做一款别人能直接使用的学习工具。"
+    },
+    {
+      "title": "刷到就存，存完就忘？我用openclaw把 X 收藏夹改成了选题流水线（附完整实操）",
+      "category": "文章",
+      "month": "2026-03",
+      "reason": "给收藏夹找了一个明确用途。读完可以检查过去一周存下的内容，有多少真正变成了选题。"
+    },
+    {
+      "title": "新手从0做到2w+付费用户，分享我的AI产品推广增长全路径",
+      "category": "分享笔记",
+      "month": "2026-03",
+      "reason": "郭东超的案例串起需求调研、AI 辅助开发、小红书冷启动和抖音直播，值得按渠道梳理付费用户从哪里来。"
+    },
+    {
+      "title": "飞书CLI实战 Agent真干活",
+      "category": "视频号直播",
+      "month": "2026-04",
+      "reason": "通往AGI之路的飞书 CLI 专场安排了终端实操，适合拿自己每天重复的飞书操作做对照。"
+    },
+    {
+      "title": "wechat-to-obsidian",
+      "category": "GitHub 项目",
+      "month": "2026-05",
+      "reason": "小伟分享的群聊归档项目，把消息拉取、笔记写入、日报生成和网页同步串了起来，和这份年鉴的整理需求最贴近。"
+    },
+    {
+      "title": "AI 时代的工程纪律",
+      "category": "知识框架",
+      "month": "2026-05",
+      "reason": "把 Spec、测试、API 契约、Schema 演进和 Agent 设计放在同一个维护问题下，适合项目从原型进入长期迭代时回看。"
+    },
+    {
+      "title": "Vibe Usage：精准统计你的AI Token消耗量",
+      "category": "视频号直播",
+      "month": "2026-06",
+      "reason": "阴明分享多款编程工具的用量汇总方法。经常同时使用几种助手的人，可以借此核对任务和消耗。"
+    },
+    {
+      "title": "qiaomu-design",
+      "category": "开源项目",
+      "month": "2026-07",
+      "reason": "四版预览和中文排版规范都很实用，尤其适合在开发前确认网页的视觉方向，减少做好之后推倒重来的次数。"
+    },
+    {
+      "title": "FDE翻车实录：没有人想用你的破Skill",
+      "category": "文章",
+      "month": "2026-08",
+      "reason": "适合和上半年收藏的技能库一起看。带着一个问题读完，谁会在下一次工作中主动打开你做的工具？"
+    },
+    {
+      "title": "GPT-6 Astra：30 个案例线索与复现提示词",
+      "category": "飞书文档",
+      "month": "2026-09",
+      "reason": "案例配有复现提示词，可以挑出与自己业务相近的几项，保留输入和结果，方便以后换模型重测。"
+    },
+    {
+      "title": "AI Product Radar",
+      "category": "GitHub 项目",
+      "month": "2026-10",
+      "reason": "每天追踪 GitHub Trending 和 Product Hunt 上的华人创作者项目，适合与同期新词监控清单交叉查看。"
+    },
+    {
+      "title": "Agent大评测指南：一门纯粹的实践学科",
+      "category": "文章",
+      "month": "2026-11",
+      "reason": "凯一结合通用 Agent 项目的评测经验，区分模型评测和系统评测，提出先定产品评分指标、再设计题目的顺序。"
+    },
+    {
+      "title": "11月21日 第二届GEO大会 - 完整记录.md",
+      "category": "会议记录",
+      "month": "2026-11",
+      "reason": "可以配合大会汇总的 103 个公开问题和嘉宾课件阅读，优先查找与自己网站、内容和品牌相关的问题。"
+    },
+    {
+      "title": "第七届哥飞出海大会会后深度图文手记",
+      "category": "图文专题",
+      "month": "2026-12",
+      "reason": "小伟分享的专题将 31 万字双轨实录、群内实拍和大会相册整理为 15 篇长文、81 张核验实拍图，既能回看大会，也值得研究大型活动资料如何归档。"
+    }
+  ]
+}
